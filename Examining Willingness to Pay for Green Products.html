@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Research Insights: Green Products in Pune | Piyush R Gone</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#d1fae5', // emerald-100
+                            DEFAULT: '#10b981', // emerald-500
+                            dark: '#064e3b', // emerald-900
+                            accent: '#34d399' // emerald-400
+                        }
+                    },
+                    screens: {
+                        'xs': '475px', // Extra small devices
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth scrolling */
+        html { scroll-behavior: smooth; }
+        
+        /* Glassmorphism for cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Hero Pattern */
+        .hero-pattern {
+            background-color: #f0fdf4;
+            background-image: radial-gradient(#10b981 0.7px, transparent 0.7px), radial-gradient(#10b981 0.7px, #f0fdf4 0.7px);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+        }
+
+        /* Mobile Adjustments for Charts */
+        @media (max-width: 640px) {
+            canvas {
+                min-height: 250px; 
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased selection:bg-brand selection:text-white flex flex-col min-h-screen">
+
+    <!-- Navigation / Header -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100">
+        <div class="container mx-auto px-4 md:px-6 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="bg-brand text-white p-1.5 rounded-lg">
+                    <i data-lucide="leaf" class="w-5 h-5"></i>
+                </div>
+                <span class="font-bold text-gray-900 hidden xs:block">Green Research Pune</span>
+            </div>
+            <div class="text-xs md:text-sm font-medium text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
+                By Piyush R Gone
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative hero-pattern pt-12 pb-24 md:pt-20 md:pb-32 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-gray-50"></div>
+        <div class="container mx-auto px-4 md:px-6 relative z-10 text-center">
+            
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 rounded-full bg-white border border-brand-light shadow-sm text-brand-dark text-xs md:text-sm font-semibold mb-6 animate-fade-in-up">
+                <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                MBA Research • Batch 2024-2026
+            </div>
+            
+            <h1 class="font-serif text-3xl xs:text-4xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight max-w-4xl mx-auto">
+                Examining <span class="text-brand decoration-brand/30 underline decoration-4 underline-offset-4">Willingness to Pay</span> for Green Products
+            </h1>
+            
+            <p class="text-base md:text-xl text-gray-600 max-w-2xl mx-auto mb-8 px-2">
+                A quantitative study on consumer importance, benefits, and spending capacity in the Pune market.
+            </p>
+
+            <div class="flex flex-col xs:flex-row justify-center items-center gap-3 text-gray-500 text-sm">
+                <div class="flex items-center gap-2 bg-white/60 px-4 py-2 rounded-lg border border-gray-200">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-red-500"></i> Pune, India
+                </div>
+                <div class="flex items-center gap-2 bg-white/60 px-4 py-2 rounded-lg border border-gray-200">
+                    <i data-lucide="graduation-cap" class="w-4 h-4 text-blue-500"></i> Sri Balaji University
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 md:px-6 -mt-16 md:-mt-20 relative z-20 pb-24 flex-grow">
+        
+        <!-- Summary Stats Cards (Responsive Grid) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 mb-8 md:mb-12">
+            <!-- Card 1 -->
+            <div class="glass-card rounded-2xl p-5 md:p-6 border-l-4 border-brand">
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Sample Size</p>
+                        <h3 class="text-3xl md:text-4xl font-bold text-gray-900 mt-1">113</h3>
+                    </div>
+                    <div class="p-2 bg-brand-light rounded-xl text-brand-dark">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-600 leading-snug">Urban consumers surveyed across Pune.</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="glass-card rounded-2xl p-5 md:p-6 border-l-4 border-blue-500">
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Top Driver</p>
+                        <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mt-1">Health</h3>
+                    </div>
+                    <div class="p-2 bg-blue-100 rounded-xl text-blue-800">
+                        <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-600 leading-snug">Primary motivation for green purchases.</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="glass-card rounded-2xl p-5 md:p-6 border-l-4 border-orange-500 sm:col-span-2 md:col-span-1">
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Price Sensitivity</p>
+                        <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mt-1">&lt;10%</h3>
+                    </div>
+                    <div class="p-2 bg-orange-100 rounded-xl text-orange-800">
+                        <i data-lucide="wallet-2" class="w-6 h-6"></i>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-600 leading-snug">Premium consumers are willing to pay.</p>
+            </div>
+        </div>
+
+        <!-- Charts Grid (Stacks on mobile) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 mb-12">
+            
+            <!-- Chart 1: Motivations -->
+            <div class="bg-white rounded-2xl shadow-sm p-5 md:p-6 border border-gray-100 flex flex-col">
+                <div class="mb-4">
+                    <h3 class="text-lg md:text-xl font-bold text-gray-900 flex items-center gap-2">
+                        <i data-lucide="thumbs-up" class="w-5 h-5 text-brand"></i> 
+                        Why Choose Green?
+                    </h3>
+                    <p class="text-sm text-gray-500">Top reasons cited by respondents.</p>
+                </div>
+                <div class="relative w-full flex-grow min-h-[250px] md:min-h-[300px]">
+                    <canvas id="motivationsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Chart 2: Barriers -->
+            <div class="bg-white rounded-2xl shadow-sm p-5 md:p-6 border border-gray-100 flex flex-col">
+                <div class="mb-4">
+                    <h3 class="text-lg md:text-xl font-bold text-gray-900 flex items-center gap-2">
+                        <i data-lucide="alert-triangle" class="w-5 h-5 text-red-500"></i> 
+                        Market Barriers
+                    </h3>
+                    <p class="text-sm text-gray-500">Hurdles preventing adoption in Pune.</p>
+                </div>
+                <div class="relative w-full flex-grow min-h-[250px] md:min-h-[300px]">
+                    <canvas id="barriersChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Chart 3: WTP Doughnut -->
+            <div class="bg-white rounded-2xl shadow-sm p-5 md:p-6 border border-gray-100 lg:col-span-1">
+                <div class="mb-6">
+                    <h3 class="text-lg md:text-xl font-bold text-gray-900 flex items-center gap-2">
+                        <i data-lucide="indian-rupee" class="w-5 h-5 text-blue-600"></i> 
+                        Price Premium Willingness
+                    </h3>
+                    <p class="text-sm text-gray-500">Percentage extra consumers will pay.</p>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-8">
+                    <div class="relative h-48 w-48 md:h-56 md:w-56 flex-shrink-0">
+                        <canvas id="wtpChart"></canvas>
+                        <!-- Center text overlay -->
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                            <span class="text-3xl font-bold text-gray-800">10%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col gap-3 w-full sm:w-auto">
+                        <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                            <span class="w-4 h-4 rounded-full bg-blue-600 shadow-sm"></span>
+                            <div>
+                                <p class="text-sm font-bold text-gray-900">Less than 10%</p>
+                                <p class="text-xs text-gray-500">Mass Market (Dominant)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                            <span class="w-4 h-4 rounded-full bg-blue-300 shadow-sm"></span>
+                            <div>
+                                <p class="text-sm font-bold text-gray-900">10% - 25%</p>
+                                <p class="text-xs text-gray-500">Niche Segment</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                            <span class="w-4 h-4 rounded-full bg-blue-900 shadow-sm"></span>
+                            <div>
+                                <p class="text-sm font-bold text-gray-900">More than 25%</p>
+                                <p class="text-xs text-gray-500">Highly Committed</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart 4: Gender Distribution -->
+            <div class="bg-white rounded-2xl shadow-sm p-5 md:p-6 border border-gray-100 lg:col-span-1">
+                <div class="mb-6">
+                    <h3 class="text-lg md:text-xl font-bold text-gray-900 flex items-center gap-2">
+                        <i data-lucide="pie-chart" class="w-5 h-5 text-purple-600"></i> 
+                        Demographics
+                    </h3>
+                    <p class="text-sm text-gray-500">Survey respondent breakdown.</p>
+                </div>
+                <div class="relative h-56 w-full flex justify-center">
+                    <canvas id="genderChart"></canvas>
+                </div>
+                <div class="mt-6 text-center">
+                   <p class="text-sm text-gray-500 bg-gray-50 inline-block px-3 py-1 rounded-full border border-gray-200">
+                       <i data-lucide="info" class="w-3 h-3 inline mr-1"></i>
+                       Sample skewed towards female respondents (~62%)
+                   </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Findings / Conclusion Section -->
+        <div class="bg-gradient-to-br from-brand-dark to-brand rounded-3xl p-6 md:p-12 text-white overflow-hidden relative shadow-xl">
+            <!-- Decorative elements -->
+            <div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-white opacity-5 blur-2xl"></div>
+            <div class="absolute bottom-0 left-0 -ml-16 -mb-16 w-48 h-48 rounded-full bg-black opacity-10 blur-xl"></div>
+            
+            <h2 class="text-2xl md:text-3xl font-serif font-bold mb-8 relative z-10 border-b border-white/20 pb-4 inline-block">
+                Research Conclusions
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10">
+                <!-- Point 1 -->
+                <div class="flex gap-4 items-start">
+                    <div class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0 mt-1">
+                        <i data-lucide="check" class="w-5 h-5 text-brand-light"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold text-white">The "Benefits" Multiplier</h4>
+                        <p class="text-brand-light/90 text-sm mt-1 leading-relaxed">
+                            Willingness-to-pay rises significantly when consumers perceive <strong>multiple distinct benefits</strong> (Health + Environment + Quality) rather than just environmental impact alone.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Point 2 -->
+                <div class="flex gap-4 items-start">
+                    <div class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0 mt-1">
+                        <i data-lucide="check" class="w-5 h-5 text-brand-light"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold text-white">Attitude-Action Gap</h4>
+                        <p class="text-brand-light/90 text-sm mt-1 leading-relaxed">
+                            While "Importance" of green products is rated very high (Attitude), actual willingness to pay premiums remains conservative (Action), highlighting a gap marketers must bridge through value proposition.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Point 3 -->
+                <div class="flex gap-4 items-start">
+                    <div class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0 mt-1">
+                        <i data-lucide="check" class="w-5 h-5 text-brand-light"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold text-white">Managerial Strategy</h4>
+                        <p class="text-brand-light/90 text-sm mt-1 leading-relaxed">
+                            To justify premiums in Tier-2 cities like Pune, brands should pivot messaging from "Save the Earth" to <strong>"Save your Health"</strong> and ensure better availability in local Kirana stores.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Point 4 -->
+                <div class="flex gap-4 items-start">
+                    <div class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0 mt-1">
+                        <i data-lucide="check" class="w-5 h-5 text-brand-light"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold text-white">Certification Limits</h4>
+                        <p class="text-brand-light/90 text-sm mt-1 leading-relaxed">
+                            Formal certifications and labels showed limited statistical influence on willingness to pay in this specific demographic, suggesting trust is built through other means (word of mouth, brand reputation).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 py-8 border-t border-gray-200">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex items-center justify-center gap-2 mb-4">
+                <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-500">
+                    <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                </div>
+            </div>
+            <p class="font-bold text-gray-800 text-sm">Sri Balaji University, Pune (SBUP)</p>
+            <p class="text-gray-500 text-xs mt-1">MBA in International Business • Batch 2024-2026</p>
+            <p class="text-gray-400 text-xs mt-6">
+                &copy; 2025 Piyush R Gone. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Initialize Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+
+    <!-- Chart Configuration -->
+    <script>
+        // Global Chart Defaults for Clean Look
+        Chart.defaults.font.family = "'Outfit', sans-serif";
+        Chart.defaults.font.size = 13;
+        Chart.defaults.color = '#6b7280';
+        Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(0, 0, 0, 0.8)';
+        Chart.defaults.plugins.tooltip.padding = 10;
+        Chart.defaults.plugins.tooltip.cornerRadius = 8;
+        
+        // Responsive helper
+        const isMobile = window.innerWidth < 640;
+
+        // 1. Motivations Chart
+        const ctxMotivations = document.getElementById('motivationsChart').getContext('2d');
+        new Chart(ctxMotivations, {
+            type: 'bar',
+            data: {
+                labels: ['Good for Health', 'High Quality', 'Safe for Env.', 'Fashionable'],
+                datasets: [{
+                    label: 'Respondents',
+                    data: [35, 34, 29, 22],
+                    backgroundColor: ['#10b981', '#3b82f6', '#8b5cf6', '#f59e0b'],
+                    borderRadius: 6,
+                    barPercentage: 0.6,
+                    categoryPercentage: 0.8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return ` ${context.raw} Respondents`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: { 
+                        beginAtZero: true, 
+                        grid: { color: '#f3f4f6', drawBorder: false },
+                        ticks: { padding: 10 }
+                    },
+                    x: { 
+                        grid: { display: false, drawBorder: false },
+                        ticks: { font: { weight: '500' } }
+                    }
+                }
+            }
+        });
+
+        // 2. Barriers Chart
+        const ctxBarriers = document.getElementById('barriersChart').getContext('2d');
+        new Chart(ctxBarriers, {
+            type: 'bar',
+            data: {
+                labels: ['Limited Variety', 'No Channels', 'Low Awareness', 'No Govt Support'],
+                datasets: [{
+                    label: 'Frequency',
+                    data: [35, 30, 28, 28],
+                    backgroundColor: '#ef4444',
+                    borderRadius: 6,
+                    barPercentage: 0.6,
+                }]
+            },
+            options: {
+                indexAxis: 'y', // Horizontal bars
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    x: { 
+                        beginAtZero: true, 
+                        grid: { color: '#f3f4f6', drawBorder: false } 
+                    },
+                    y: { 
+                        grid: { display: false, drawBorder: false },
+                        ticks: { font: { weight: '500' } }
+                    }
+                }
+            }
+        });
+
+        // 3. WTP Chart (Doughnut)
+        const ctxWtp = document.getElementById('wtpChart').getContext('2d');
+        new Chart(ctxWtp, {
+            type: 'doughnut',
+            data: {
+                labels: ['< 10%', '10-25%', '> 25%'],
+                datasets: [{
+                    data: [90, 8, 2],
+                    backgroundColor: ['#2563eb', '#93c5fd', '#1e40af'],
+                    borderWidth: 0,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '75%',
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return ` ${context.label}: ~${context.raw}%`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // 4. Gender Chart (Pie)
+        const ctxGender = document.getElementById('genderChart').getContext('2d');
+        new Chart(ctxGender, {
+            type: 'pie',
+            data: {
+                labels: ['Female', 'Male'],
+                datasets: [{
+                    data: [70, 43],
+                    backgroundColor: ['#ec4899', '#3b82f6'],
+                    borderWidth: 2,
+                    borderColor: '#ffffff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { 
+                        position: 'bottom',
+                        labels: { padding: 20, usePointStyle: true }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
